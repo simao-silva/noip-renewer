@@ -29,10 +29,10 @@ RUN python3 -m venv ${VIRTUAL_ENV} && \
 FROM python:3.15.3-alpine@sha256:48c53a5a356e3f955049f568808a1497e3d2fed2db1f792b6525218e3bf7d8c7
 
 # renovate: datasource=repology depName=alpine_3_24/firefox versioning=loose
-ARG FIREFOX_VERSION="160.0-r0"
+ARG FIREFOX_VERSION="161.0.1-r0"
 
 # renovate: datasource=repology depName=alpine_3_24/font-noto versioning=loose
-ARG FONT_MOTO_VERSION="2026.11.01-r0"
+ARG FONT_MOTO_VERSION="2026.12.01-r0"
 
 # renovate: datasource=repology depName=alpine_edge/geckodriver versioning=loose
 ARG GECKODRIVER_VERSION="0.37.1-r1"
@@ -47,7 +47,7 @@ ARG EXPAT_VERSION="2.11.0-r0"
 ARG SQLITE_VERSION="3.54.1-r0"
 
 # renovate: datasource=repology depName=alpine_3_24/util-linux versioning=loose
-ARG UTIL_LINUX_VERSION="2.42.3-r1"
+ARG UTIL_LINUX_VERSION="2.42.4-r3"
 
 # renovate: datasource=repology depName=alpine_3_24/zlib versioning=loose
 ARG ZLIB_VERSION="1.4-r0"

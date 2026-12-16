@@ -44,7 +44,7 @@ ARG OPENSSL_VERSION="3.5.10-r0"
 ARG EXPAT_VERSION="2.11.0-r0"
 
 # renovate: datasource=repology depName=alpine_3_24/sqlite versioning=loose
-ARG SQLITE_VERSION="3.54.1-r0"
+ARG SQLITE_VERSION="3.54.1-r1"
 
 # renovate: datasource=repology depName=alpine_3_24/util-linux versioning=loose
 ARG UTIL_LINUX_VERSION="2.42.4-r3"

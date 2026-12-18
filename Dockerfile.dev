@@ -1,11 +1,11 @@
-FROM python:3.15.3-alpine@sha256:175553738f1ad1983687e70147f7d76a60b7ae3a9adc642666f776f84db07484
+FROM python:3.15.3-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b
 
 RUN apk add --no-cache gcc libc-dev libffi-dev && \
     pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir --user googletrans=="3.1.0a0" requests selenium
 
 
-FROM python:3.15.3-alpine@sha256:175553738f1ad1983687e70147f7d76a60b7ae3a9adc642666f776f84db07484
+FROM python:3.15.3-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b
 
 RUN apk add --no-cache chromium chromium-chromedriver && \
     rm -rf /var/cache/apk/* /tmp/* /usr/share/doc

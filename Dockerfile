@@ -1,4 +1,4 @@
-FROM python:3.15.3-alpine@sha256:175553738f1ad1983687e70147f7d76a60b7ae3a9adc642666f776f84db07484 AS builder
+FROM python:3.15.3-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b AS builder
 
 # Prevent Python from writing out pyc files
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -26,7 +26,7 @@ RUN python3 -m venv ${VIRTUAL_ENV} && \
     pip uninstall -y pip
 
 
-FROM python:3.15.3-alpine@sha256:175553738f1ad1983687e70147f7d76a60b7ae3a9adc642666f776f84db07484
+FROM python:3.15.3-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b
 
 # renovate: datasource=repology depName=alpine_3_24/firefox versioning=loose
 ARG FIREFOX_VERSION="161.0.1-r0"
@@ -44,7 +44,7 @@ ARG OPENSSL_VERSION="3.5.10-r0"
 ARG EXPAT_VERSION="2.11.0-r0"
 
 # renovate: datasource=repology depName=alpine_3_24/sqlite versioning=loose
-ARG SQLITE_VERSION="3.54.1-r0"
+ARG SQLITE_VERSION="3.54.1-r1"
 
 # renovate: datasource=repology depName=alpine_3_24/util-linux versioning=loose
 ARG UTIL_LINUX_VERSION="2.42.4-r3"
@@ -52,8 +52,13 @@ ARG UTIL_LINUX_VERSION="2.42.4-r3"
 # renovate: datasource=repology depName=alpine_3_24/zlib versioning=loose
 ARG ZLIB_VERSION="1.4-r0"
 
+# renovate: datasource=repology depName=alpine_3_24/busybox versioning=loose
+ARG BUSYBOX_VERSION="1.38.0-r13"
+
 # Install required packages and apply fixes for vulnerabilities reported by Trivy
 RUN apk add --no-cache \
+      busybox="${BUSYBOX_VERSION}" \
+      busybox-binsh="${BUSYBOX_VERSION}" \
       firefox="${FIREFOX_VERSION}" \
       font-noto="${FONT_MOTO_VERSION}" \
       libcrypto3="${OPENSSL_VERSION}" \
@@ -61,6 +66,7 @@ RUN apk add --no-cache \
       libssl3="${OPENSSL_VERSION}" \
       libuuid="${UTIL_LINUX_VERSION}" \
       sqlite-libs="${SQLITE_VERSION}" \
+      ssl_client="${BUSYBOX_VERSION}" \
       zlib="${ZLIB_VERSION}" && \
     apk add --no-cache --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community geckodriver="${GECKODRIVER_VERSION}" && \
     ln -s /usr/bin/geckodriver /usr/local/bin/geckodriver && \

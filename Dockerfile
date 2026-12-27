@@ -57,6 +57,8 @@ ARG BUSYBOX_VERSION="1.38.0-r13"
 
 # Install required packages and apply fixes for vulnerabilities reported by Trivy
 RUN apk add --no-cache \
+      busybox="${BUSYBOX_VERSION}" \
+      busybox-binsh="${BUSYBOX_VERSION}" \
       firefox="${FIREFOX_VERSION}" \
       font-noto="${FONT_MOTO_VERSION}" \
       libcrypto3="${OPENSSL_VERSION}" \
